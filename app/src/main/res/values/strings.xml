@@ -1,20 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BT 48k</string>
-    <string name="enable_label">Force 48 kHz on connect</string>
-    <string name="apply_now">Apply now</string>
-
-    <string name="status_no_permission">Bluetooth permission (Nearby devices) is required. Tap "Apply now" to grant it.</string>
-    <string name="status_probing">Checking Bluetooth…</string>
-    <string name="status_no_device">No A2DP device connected. Connect your headphones — the rate will be set to 48 kHz automatically.</string>
-    <string name="status_no_device_short">No A2DP device connected</string>
-    <string name="status_device">Connected: %1$s</string>
-    <string name="status_codec">Codec: %1$s @ %2$s</string>
-    <string name="status_remote_rates">Device supports: %1$s</string>
-    <string name="status_no_codec">No codec negotiated yet — connect audio and check again.</string>
-    <string name="status_hint">The 48 kHz preference is re-applied automatically every time a device connects.</string>
-
-    <string name="result_applied">Done: %1$s preference set to 48 kHz. Audio may re-negotiate within a second.</string>
-    <string name="result_skipped">Skipped: %1$s</string>
-    <string name="result_failed">Failed: %1$s</string>
+    <string name="refresh">Actualiser</string>
+    <string name="need_permission">L\'autorisation « Appareils à proximité » est nécessaire. Touchez Actualiser pour l\'accorder.</string>
+    <string name="no_permission">Autorisation refusée. Accordez « Appareils à proximité » dans les réglages pour voir les codecs.</string>
+    <string name="probing">Recherche des appareils Bluetooth…</string>
+    <string name="no_device">Aucun appareil A2DP connecté.\nConnectez vos écouteurs puis touchez Actualiser.</string>
+    <string name="device_line">%1$s :</string>
+    <string name="hint_96">Si le débit affiché est 96 kHz : réglez « Bluetooth audio sample rate » sur 48 kHz dans les Options développeur, puis reconnectez les écouteurs.</string>
+    <string name="guide_title">Chemin sur Xiaomi / Redmi / POCO :</string>
+    <string name="guide_steps">1. Paramètres → À propos du téléphone → tapoter 7× sur « Version MIUI / HyperOS »\n2. Paramètres → Paramètres supplémentaires → Options développeur\n3. Rechercher « sample rate » ou « débit d\'échantillonnage »\n4. Choisir 48 000 Hz\n5. Couper puis réactiver le Bluetooth</string>
 </resources>

@@ -1,46 +1,51 @@
 # BT 48k
 
-A small Android app that forces the Bluetooth A2DP codec sample rate to **48 kHz**
-whenever a Bluetooth device connects — instead of the 96 kHz some devices negotiate.
+Petite app Android qui affiche le **codec Bluetooth et le débit d'échantillonnage**
+négociés avec vos écouteurs/casque A2DP, pour vérifier qu'ils sont bien en **48 kHz**
+après réglage.
 
-## How it works
+## Pourquoi cette app ne règle pas le débit elle-même
 
-- On Android 13+ the `BluetoothA2dp.setCodecConfigPreference()` API is public. This app
-  uses it to write a codec preference with `SAMPLE_RATE_48000` for the codec currently
-  in use (LDAC, aptX HD, aptX, AAC, SBC — whatever the link negotiated).
-- A manifest-declared `BroadcastReceiver` listens for
-  `ACTION_ACL_CONNECTED` and `ACTION_CONNECTION_STATE_CHANGED` (A2DP), so the
-  preference is re-applied automatically every time a device connects — even if the
-  app is not open.
-- The main screen shows the connected device, the negotiated codec and sample rate,
-  has a toggle to enable/disable enforcement, and an "Apply now" button.
+Le réglage du débit A2DP (`BluetoothA2dp.setCodecConfigPreference`) est une
+**API système** (`@SystemApi`) : aucune app normale ne peut l'appeler, sur aucune
+version d'Android, sans root ou Shizuku.
 
-## Requirements / limits
+Le bon moyen, sans rien installer : **Options développeur → « Bluetooth audio
+sample rate » → 48 000 Hz**. Le réglage persiste et s'applique à toutes les
+connexions.
 
-- **Android 13 (API 33) or newer** — `BluetoothCodecConfig.Builder` and the public
-  `setCodecConfigPreference` require it. No root needed.
-- Only codecs that support 48 kHz can be switched (LDAC and aptX variants do; SBC
-  already runs at 44.1/48). If the connected codec cannot do 48 kHz the app logs and
-  shows why instead of forcing anything.
-- The first launch asks for the **Nearby devices** (`BLUETOOTH_CONNECT`) permission.
-  Denying it disables everything.
+## Chemin sur Xiaomi / Redmi / POCO (MIUI / HyperOS)
 
-## Building
+1. Paramètres → À propos du téléphone → tapoter 7× sur « Version MIUI / HyperOS »
+2. Paramètres → Paramètres supplémentaires → **Options développeur**
+3. Rechercher « **sample rate** » (ou « débit d'échantillonnage »)
+   - Astuce : sur certains modèles, les options « Bluetooth audio codec » /
+     « Bluetooth audio sample rate » n'apparaissent que lorsqu'un appareil
+     Bluetooth audio est connecté.
+4. Choisir **48 000 Hz**
+5. Couper puis réactiver le Bluetooth
 
-Open the project in Android Studio (it will fetch Gradle 8.4 and the Android Gradle
-Plugin; if the wrapper jar is missing, run `gradle wrapper` or let Studio fix it),
-or:
+## Ce que fait l'app
+
+- Liste les appareils A2DP connectés
+- Affiche (via réflexion sur `getCodecStatus`, lecture seule) le codec actif
+  (SBC, AAC, aptX, LDAC, LC3…) et son débit, plus ceux que l'appareil accepte
+- Si un modèle verrouille la lecture, affiche la commande `adb shell dumpsys
+  bluetooth_manager` équivalente
+- Rappelle le chemin des Options développeur pour passer à 48 kHz
+
+## Compilation
+
+Ouvrir dans Android Studio, ou :
 
 ```bash
-./gradlew assembleDebug   # APK at app/build/outputs/apk/debug/
+gradle assembleDebug   # APK : app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Project layout
+Une action GitHub (`.github/workflows/build-apk.yml`) compile l'APK à chaque
+push sur `main` et le publie dans l'onglet **Releases**.
 
-```
-app/src/main/java/com/sai/bt48k/
-  MainActivity.kt       UI: toggle, status, apply-now
-  BtConnectReceiver.kt  Auto-apply on ACL/A2DP connect events
-  RateEnforcer.kt       A2DP codec-config logic
-  Prefs.kt              Enable/disable toggle persistence
-```
+## Nécessite
+
+- Android 13 (API 33) ou plus
+- Permission « Appareils à proximité » (`BLUETOOTH_CONNECT`) au premier lancement
