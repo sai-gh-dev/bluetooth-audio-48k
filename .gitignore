@@ -1,0 +1,13 @@
+# Built artifacts
+build/
+app/build/
+.gradle/
+local.properties
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+captures/
+.DS_Store
