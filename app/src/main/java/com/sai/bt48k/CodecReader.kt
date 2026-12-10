@@ -50,14 +50,7 @@ object CodecReader {
             if (config == null) {
                 Info(name, "pas encore d'information codec (écoutez un son puis actualisez)")
             } else {
-                val remoteRates = status.codecsRemoteCapabilities
-                    .firstOrNull { it.codecType == config.codecType }
-                    ?.sampleRate ?: 0
-                Info(
-                    name,
-                    "${codecName(config.codecType)} @ ${rateLabel(config.sampleRate)}" +
-                        " — accepté par l'appareil : ${rateLabel(remoteRates)}"
-                )
+                Info(name, "${codecName(config.codecType)} @ ${rateLabel(config.sampleRate)}")
             }
         } catch (e: Exception) {
             Info(
